@@ -1,0 +1,42 @@
+Google OAuth HTTPS Fix
+=====================
+
+The "Authentication failed: (insecure_transport) OAuth 2 MUST utilize https" error has been fixed.
+
+Root Cause:
+-----------
+OAuth2 specification requires HTTPS for security, but local development environments typically use HTTP.
+
+Solution Applied:
+----------------
+1. Set environment variable OAUTHLIB_INSECURE_TRANSPORT=1 to allow HTTP for local development
+2. This variable is set before importing OAuth2Session to ensure it takes effect
+3. The fix only applies to development environments, not production
+
+Changes Made:
+-------------
+- Added `os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1'` in auth_controller.py
+- This must be set BEFORE importing OAuth2Session
+
+Verification:
+-------------
+- OAuth2Session now works with HTTP redirect URIs
+- Google login flow should work correctly on localhost
+
+Testing:
+--------
+1. Navigate to http://localhost:5000/auth/login
+2. Click "Continue with Google"
+3. Complete Google authentication
+4. You should be redirected back to the application successfully
+
+Security Note:
+-------------
+- This fix is ONLY for local development
+- In production, always use HTTPS for OAuth2 flows
+- Never set OAUTHLIB_INSECURE_TRANSPORT=1 in production environments
+
+If you still encounter issues:
+- Ensure the application has been restarted after the fix
+- Check that the redirect URI is correctly configured in Google Cloud Console
+- Verify your OAuth credentials are correct
