@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 setuptools>=61.0.0
 Flask==2.3.3
 Flask-Login==0.6.3
@@ -11,8 +12,13 @@ matplotlib==3.7.1
 Pillow==9.5.0
 python-dotenv==1.0.0
 gunicorn==21.2.0
+
+# OpenCV (Server version)
 opencv-python-headless
-pix2text
+
+# AI / OCR (CPU versions)
+torch==2.1.2+cpu
+torchvision==0.16.2+cpu
+pix2text>=1.0
 PyPDF2
 pymupdf
-pix2text
